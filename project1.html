@@ -1,0 +1,514 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FixNear - Home Services</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #fff;
+      color: #292929;
+    }
+
+    header {
+      background: linear-gradient(135deg, #ff4148, #c90020);
+      color: white;
+      padding: 24px 16px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(170, 0, 25, 0.22);
+    }
+
+    header h1 {
+      font-size: 32px;
+      margin-bottom: 6px;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #fff;
+      padding: 14px 10px;
+      text-align: center;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.09);
+    }
+
+    nav a {
+      color: #b90020;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #ff4148;
+    }
+
+    section {
+      padding: 30px;
+      scroll-margin-top: 60px;
+    }
+
+    h2 {
+      color: #b90020;
+      margin-bottom: 16px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #f0c7cc;
+      padding: 20px;
+      margin: 15px 0;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(130, 0, 20, 0.07);
+      transition: 0.25s;
+    }
+
+    #services .card:hover {
+      transform: translateY(-4px);
+      border-color: #ed3949;
+      box-shadow: 0 8px 18px rgba(170, 0, 25, 0.13);
+    }
+
+    .worker-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .worker-card {
+      background: linear-gradient(145deg, #fff, #fff5f6);
+      border: 1px solid #f0c7cc;
+      border-radius: 12px;
+      padding: 18px;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 4px 13px rgba(130, 0, 20, 0.08);
+      transition: 0.25s;
+      min-width: 0;
+    }
+
+    .worker-card:hover {
+      transform: translateY(-4px);
+      border-color: #e52c40;
+      box-shadow: 0 9px 20px rgba(170, 0, 25, 0.15);
+    }
+
+    .worker-card h3 {
+      margin-bottom: 10px;
+      color: #b90020;
+    }
+
+    .worker-card p {
+      margin: 7px 0;
+    }
+
+    .worker-card select {
+      width: 100%;
+      max-width: 230px;
+      margin-top: 8px;
+    }
+
+    form {
+      background: #fff7f8;
+      border: 1px solid #f0c7cc;
+      padding: 22px;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(130, 0, 20, 0.07);
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: bold;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: 1px solid #d9bfc2;
+      border-radius: 6px;
+      background: white;
+      color: #292929;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 72px;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: 2px solid #ff9aa5;
+      border-color: #d71935;
+    }
+
+    button {
+      margin-top: 14px;
+      padding: 10px 18px;
+      background: linear-gradient(135deg, #ff4148, #c90020);
+      color: white;
+      border: none;
+      border-radius: 7px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(170, 0, 25, 0.15);
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #e92b39, #a9001b);
+      transform: translateY(-1px);
+    }
+
+    .worker-card button {
+      width: 100%;
+      max-width: 230px;
+    }
+
+    .small-note {
+      margin-top: 14px;
+      color: #666;
+      font-size: 14px;
+    }
+
+    .request-card {
+      background: #fff;
+      border: 2px solid #f5001d;
+      border-radius: 8px;
+      padding: 15px;
+      margin: 12px 0;
+      overflow-wrap: anywhere;
+    }
+
+    .request-card p {
+      margin: 6px 0;
+    }
+
+    .empty-message {
+      color: #666;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 700px) {
+      section {
+        padding: 22px 16px;
+      }
+
+      nav a {
+        display: inline-block;
+        margin: 6px 8px;
+      }
+
+      .worker-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .worker-card {
+        padding: 12px;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .worker-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .worker-card {
+        aspect-ratio: auto;
+        min-height: 240px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>FixNear 🛠️</h1>
+    <p>Local Home-Service Marketplace</p>
+  </header>
+
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#compare">Compare Quotes</a>
+    <a href="#requests">Requests</a>
+    <a href="#book">Book Now</a>
+  </nav>
+
+  <section id="services">
+    <h2>Available Services</h2>
+    <div class="card">Cleaning 🧹 - Home and room full cleaning services.</div>
+    <div class="card">Plumbing 🚰 - Pipe repair, leakage and plumbing work.</div>
+    <div class="card">Electrician 💡 - Electrical installation and repair.</div>
+    <div class="card">Carpenter 🔨 - Furniture repair and wood work.</div>
+    <div class="card">AC Services ❄️ - AC servicing, repair and installation.</div>
+  </section>
+
+  <section id="compare">
+    <h2>Compare Quotations</h2>
+    <p>Choose a service for a worker, then select that worker to fill the booking form.</p>
+
+    <div class="worker-grid">
+      <div class="worker-card">
+        <h3>Worker 1</h3>
+        <p>👤 Rahul</p>
+        <h3>₹500</h3>
+        <p>⭐ 4.5/5</p>
+        <label for="service-rahul">Choose work:</label>
+        <select id="service-rahul" aria-label="Choose work for Rahul">
+          <option value="">Choose a service</option>
+          <option value="Cleaning">Cleaning</option>
+          <option value="Plumbing">Plumbing</option>
+          <option value="Electrician">Electrician</option>
+          <option value="Carpenter">Carpenter</option>
+          <option value="AC Services">AC Services</option>
+        </select>
+        <button type="button" onclick="chooseWorker('Rahul', 'service-rahul')">Choose Rahul</button>
+      </div>
+
+      <div class="worker-card">
+        <h3>Worker 2</h3>
+        <p>👤 Arun</p>
+        <h3>₹650</h3>
+        <p>⭐ 4.2/5</p>
+        <label for="service-arun">Choose work:</label>
+        <select id="service-arun" aria-label="Choose work for Arun">
+          <option value="">Choose a service</option>
+          <option value="Cleaning">Cleaning</option>
+          <option value="Plumbing">Plumbing</option>
+          <option value="Electrician">Electrician</option>
+          <option value="Carpenter">Carpenter</option>
+          <option value="AC Services">AC Services</option>
+        </select>
+        <button type="button" onclick="chooseWorker('Arun', 'service-arun')">Choose Arun</button>
+      </div>
+
+      <div class="worker-card">
+        <h3>Worker 3</h3>
+        <p>👤 Amal</p>
+        <h3>₹700</h3>
+        <p>⭐ 4.8/5</p>
+        <label for="service-amal">Choose work:</label>
+        <select id="service-amal" aria-label="Choose work for Amal">
+          <option value="">Choose a service</option>
+          <option value="Cleaning">Cleaning</option>
+          <option value="Plumbing">Plumbing</option>
+          <option value="Electrician">Electrician</option>
+          <option value="Carpenter">Carpenter</option>
+          <option value="AC Services">AC Services</option>
+        </select>
+        <button type="button" onclick="chooseWorker('Amal', 'service-amal')">Choose Amal</button>
+      </div>
+    </div>
+    <p class="small-note">Names, prices, and ratings are sample data for this student project.</p>
+  </section>
+
+  <section id="requests">
+    <h2>Requests</h2>
+    <div id="request-list">
+      <p class="empty-message">No requests yet.</p>
+    </div>
+  </section>
+
+  <section id="book">
+    <h2>Book a Service</h2>
+    <form id="booking-form">
+      <label for="name">Name:</label>
+      <input type="text" id="name" required>
+
+      <label for="phone">Phone (+91):</label>
+      <input type="number" id="phone" maxlength="10" placeholder="10-digit mobile number" required>
+
+      <label for="address">Address:</label>
+      <textarea id="address" required></textarea>
+
+      <label for="service">Select Service:</label>
+      <select id="service" required>
+        <option value="">Choose a service</option>
+        <option value="Cleaning">Cleaning</option>
+        <option value="Plumbing">Plumbing</option>
+        <option value="Electrician">Electrician</option>
+        <option value="Carpenter">Carpenter</option>
+        <option value="AC Services">AC Services</option>
+      </select>
+
+      <label for="desc">Problem Description:</label>
+      <textarea id="desc" required></textarea>
+
+      <label for="worker">Worker Name:</label>
+      <input type="text" id="worker" placeholder="Choose a worker from Compare Quotes" readonly required>
+
+      <label for="date">Booking Date:</label>
+      <input type="date" id="date" required>
+
+      <label for="time">Booking Time:</label>
+      <select id="time" required>
+        <option value="">Choose a time</option>
+        <option value="09:00">9:00 AM</option>
+        <option value="10:00">10:00 AM</option>
+        <option value="11:00">11:00 AM</option>
+        <option value="12:00">12:00 PM (Noon)</option>
+        <option value="13:00">1:00 PM</option>
+        <option value="14:00">2:00 PM</option>
+        <option value="15:00">3:00 PM</option>
+        <option value="16:00">4:00 PM</option>
+        <option value="17:00">5:00 PM</option>
+      </select>
+
+      <button type="submit">Book Now</button>
+    </form>
+  </section>
+  <script>
+    const STORAGE_KEY = "fixnearRequests";
+
+    const dateInput = document.getElementById("date");
+    const today = new Date();
+    const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
+      .toISOString().split("T")[0];
+    dateInput.min = localToday;
+
+    function getRequests() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function saveRequests(requests) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(requests));
+    }
+
+    function chooseWorker(workerName, serviceSelectId) {
+      const selectedService = document.getElementById(serviceSelectId).value;
+
+      if (!selectedService) {
+        alert("Please choose the work/service first.");
+        return;
+      }
+
+      document.getElementById("worker").value = workerName;
+      document.getElementById("service").value = selectedService;
+      document.getElementById("book").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function formatTime(time) {
+      const [hourText, minute] = time.split(":");
+      const hour = Number(hourText);
+      const suffix = hour >= 12 ? "PM" : "AM";
+      const displayHour = hour % 12 || 12;
+      return displayHour + ":" + minute + " " + suffix;
+    }
+
+    function displayRequests() {
+      const requestList = document.getElementById("request-list");
+      const requests = getRequests();
+
+      if (requests.length === 0) {
+        requestList.innerHTML = '<p class="empty-message">No requests yet. Book a worker to see the request here.</p>';
+        return;
+      }
+
+      requestList.innerHTML = "";
+      requests.slice().reverse().forEach(function(request) {
+        const card = document.createElement("div");
+        card.className = "request-card";
+
+        const details = [
+          ["Request", "#" + request.id],
+          ["Name", request.name],
+          ["Service", request.service],
+          ["Worker", request.worker],
+          ["Date", request.date],
+          ["Time", formatTime(request.time)],
+          ["Address", request.address],
+          ["Problem", request.desc],
+          ["Status", "Booked"]
+        ];
+
+        details.forEach(function(detail) {
+          const paragraph = document.createElement("p");
+          const strong = document.createElement("strong");
+          strong.textContent = detail[0] + ": ";
+          paragraph.appendChild(strong);
+          paragraph.appendChild(document.createTextNode(detail[1]));
+          card.appendChild(paragraph);
+        });
+
+        requestList.appendChild(card);
+      });
+    }
+
+    document.getElementById("booking-form").addEventListener("submit", function(event) {
+      event.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const address = document.getElementById("address").value.trim();
+      const service = document.getElementById("service").value;
+      const desc = document.getElementById("desc").value.trim();
+      const worker = document.getElementById("worker").value.trim();
+      const date = document.getElementById("date").value;
+      const time = document.getElementById("time").value;
+      if (!name || !phone || !address || !service || !desc || !worker || !date || !time) {
+        alert("Please fill in all fields and choose a worker.");
+        return;
+      }
+      const requests = getRequests();
+
+      const isBusy = requests.some(function(request) {
+        return request.worker.toLowerCase() === worker.toLowerCase()
+          && request.date === date
+          && request.time === time;
+      });
+
+      if (isBusy) {
+        alert(worker + " is already booked for " + date + " at " + formatTime(time) +
+          ". Please choose another time or worker.");
+        return;
+      }
+
+      const newRequest = {
+        id: Date.now(),
+        name: name,
+        phone: phone,
+        address: address,
+        service: service,
+        desc: desc,
+        worker: worker,
+        date: date,
+        time: time
+      };
+
+      requests.push(newRequest);
+      saveRequests(requests);
+
+      alert("Booking confirmed!\nName: " + name +
+        "\nPhone: " + phone +
+        "\nService: " + service +
+        "\nWorker: " + worker +
+        "\nDate: " + date +
+        "\nTime: " + formatTime(time));
+
+      this.reset();
+      document.getElementById("worker").value = "";
+      displayRequests();
+      document.getElementById("requests").scrollIntoView({ behavior: "smooth" });
+    });
+
+    displayRequests();
+  </script>
+
+</body>
+</html>
